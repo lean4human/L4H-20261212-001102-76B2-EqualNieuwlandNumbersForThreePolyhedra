@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $T$, take the four vertices $(\\pm\\tfrac12,\\pm\\tfrac12,\\pm\\tfrac12)$ with an even number of negative signs.",
+      "id": "regular-tetrahedron",
+      "lean_fragment": "  let tetrahedron : Set (Fin 3 → ℝ) :=\n    {x | (∀ i : Fin 3, |x i| = (1 : ℝ) / 2) ∧ 0 < x 0 * x 1 * x 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $C$ and $O_{\\mathrm{tr}}$, respectively, take all signed coordinate permutations of $(0,1,1)$ and $(0,1,2)$. Each solid is the convex hull of its vertices.",
+      "id": "signed-permutation-vertices",
+      "lean_fragment": "  let cuboctahedronCoordinates : Fin 3 → ℝ := ![0, 1, 1]\n  let truncatedOctahedronCoordinates : Fin 3 → ℝ := ![0, 1, 2]\n  let signedPermutations (coordinates : Fin 3 → ℝ) : Set (Fin 3 → ℝ) :=\n    {x | ∃ permutation : Equiv.Perm (Fin 3), ∀ i, |x i| = coordinates (permutation i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite vertex set $V\\subset\\mathbb R^3$ of a convex polyhedron and a real matrix $M\\in\\mathbb R^{2\\times 3}$ with $MM^{\\mathsf T}=I_2$, write $H_M(V)=\\operatorname{conv}\\{Mv:v\\in V\\}$ for the convex hull of its orthogonal projection.",
+      "id": "planar-shadow",
+      "lean_fragment": "  let shadow (vertices : Set (Fin 3 → ℝ)) (M : Matrix (Fin 2) (Fin 3) ℝ) :\n      Set (EuclideanSpace ℝ (Fin 2)) :=\n    convexHull ℝ ((fun v : Fin 3 → ℝ => WithLp.toLp 2 (Matrix.mulVec M v)) '' vertices)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Nieuwland number is\n$$\n\\nu(V)=\\sup\\bigl\\{\\mu>0:\n\\exists M_1,M_2\\in\\mathbb R^{2\\times 3}\\ \\exists t\\in\\mathbb R^2,\\ \nM_1M_1^{\\mathsf T}=I_2,\\ M_2M_2^{\\mathsf T}=I_2,\\ \n\\mu H_{M_1}(V)+t\\subseteq\\operatorname{int} H_{M_2}(V)\n\\bigr\\}.\n$$\nHere $\\operatorname{int}$ denotes the open interior in the Euclidean plane, and $\\mu H+t=\\{\\mu x+t:x\\in H\\}$. The two projection matrices are chosen independently for each admissible scale.",
+      "id": "admissible-scales",
+      "lean_fragment": "  let nieuwlandNumber (vertices : Set (Fin 3 → ℝ)) : ℝ :=\n    sSup {μ : ℝ | 0 < μ ∧\n      ∃ innerProjection outerProjection : Matrix (Fin 2) (Fin 3) ℝ,\n      ∃ translation : EuclideanSpace ℝ (Fin 2),\n        innerProjection * innerProjection.transpose = 1 ∧\n        outerProjection * outerProjection.transpose = 1 ∧\n        ∀ x ∈ shadow vertices innerProjection,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T$, $C$ and $O_{\\mathrm{tr}}$ be a regular tetrahedron, a cuboctahedron and a truncated octahedron with regular faces. Steininger and Yurkevich conjecture that their Nieuwland numbers coincide.\n$$\n\\nu(T)=\\nu(C)=\\nu(O_{\\mathrm{tr}}).\n$$",
+      "id": "equation-eight",
+      "lean_fragment": "          μ • x + translation ∈ interior (shadow vertices outerProjection)}\n  let tetrahedronNumber := nieuwlandNumber tetrahedron\n  let cuboctahedronNumber := nieuwlandNumber (signedPermutations cuboctahedronCoordinates)\n  let truncatedOctahedronNumber :=\n    nieuwlandNumber (signedPermutations truncatedOctahedronCoordinates)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-39bdb49b7a8bafd004da181708a078edf4220c6a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses both adjacent equalities for three explicit vertex models. Each feasible scale allows its own pair of orthogonal projections and planar translation.",
+      "credit": "Jakob Steininger and Sergey Yurkevich proposed the equality in the first version of The Nieuwland number of the Octahedron. Their difference-body argument bounds the tetrahedron’s Nieuwland number above by the cuboctahedron’s.",
+      "motivation": "The Nieuwland number measures the supremal scale at which one orthogonal shadow of a solid can fit strictly inside another after a translation. The tetrahedron and its difference body give a natural comparison, and the conjecture includes the truncated octahedron in the proposed equality.",
+      "statement": "Let $T$, $C$ and $O_{\\mathrm{tr}}$ be a regular tetrahedron, a cuboctahedron and a truncated octahedron with regular faces. Steininger and Yurkevich conjecture that their Nieuwland numbers coincide.\n$$\n\\nu(T)=\\nu(C)=\\nu(O_{\\mathrm{tr}}).\n$$",
+      "title": "Equal Nieuwland numbers for the regular tetrahedron, cuboctahedron and truncated octahedron"
+    },
+    "zh": {
+      "contribution": "冻结命题给出三种多面体的具体顶点模型，用相邻两项的等式表达完整的三者相等猜想，并允许对每个可行比例重新选择两次投影和平移。",
+      "credit": "Jakob Steininger 与 Sergey Yurkevich 在《The Nieuwland number of the Octahedron》第一版提出这个猜想。他们利用正四面体的差体说明，正四面体的 Nieuwland 数不超过截半立方体的 Nieuwland 数。",
+      "motivation": "Nieuwland 数表示凸多面体的一个正交投影经缩放和平移后能严格放入另一正交投影时，缩放比例的上确界。正四面体与其差体自然形成一对比较对象，作者进一步猜想截角八面体也具有同一个数值。",
+      "statement": "设 $T$、$C$ 和 $O_{\\mathrm{tr}}$ 分别为正四面体、截半立方体和各面均为正多边形的截角八面体。Steininger 与 Yurkevich 猜想，这三种多面体的 Nieuwland 数相等。\n$$\n\\nu(T)=\\nu(C)=\\nu(O_{\\mathrm{tr}}).\n$$",
+      "title": "正四面体、截半立方体与截角八面体的 Nieuwland 数相等"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001102-76B2-EqualNieuwlandNumbersForThreePolyhedra",
+  "review_scope": {
+    "boundary_cases": "Open interior excludes contact at a feasible scale. A supremum may exist without a feasible maximum. The translation witnesses give the freedom needed for the tetrahedral case.",
+    "correspondence": {
+      "conclusion": "The tetrahedral and cuboctahedral Nieuwland numbers are equal, and the cuboctahedral and truncated octahedral Nieuwland numbers are equal.",
+      "correspondence": "Linearity commutes with scaling and convex hull. Orthonormal rows represent planar projections in Euclidean coordinates. Universal point membership expresses strict containment of the scaled and translated shadow.",
+      "definitions": "The solids are represented by normalized vertex sets. A shadow is the projected convex hull. The Nieuwland number is the supremum of positive scales allowing strict shadow containment up to translation.",
+      "hypotheses": "For each scale the inner and outer real matrices each have two orthonormal rows. The translation is common to all inner-shadow points, and both shadows come from the same solid.",
+      "reviewer": "site-review-rb-erk00nvO1cVoHtACiJVN_wcfPYAU-t5_sopEX_gU",
+      "scope": "The complete independent conjecture in equation eight is represented with the two adjacent equalities in conjunction.",
+      "source_statement": "Steininger and Yurkevich state the three-way Nieuwland-number equality in Section Three, page seven, equation eight, of The Nieuwland number of the Octahedron, arXiv version one."
+    },
+    "dependencies": "The formulation uses Mathlib convex hulls, Euclidean coordinates, matrices and the real supremum. The geometric identification uses the paper’s definitions on pages one and two and the names in equation eight.",
+    "domains": "The solids have real three-dimensional coordinates. Shadows lie in the real two-dimensional Euclidean plane, and admissible scales are positive reals.",
+    "nonvacuity": "Each convex solid contains a ball of positive radius and fits inside a finite-radius ball. Contracting a shadow toward an interior point provides positive feasible scales, and projected diameters bound all scales above.",
+    "preparer": "site-publication-39bdb49b7a8bafd004da181708a078edf4220c6a",
+    "reviewer": "site-review-rb-erk00nvO1cVoHtACiJVN_wcfPYAU-t5_sopEX_gU",
+    "source_sha256": "c67f6febe5602c1bc80462502ac5cb6f483e0ee20ce62daaa9c77c63091aadd1",
+    "target_digest": "aad38687be3eb9878eaaa5893339ce36765cfb7b99c2353438ea6c0f331b6013"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jakob Steininger",
+      "Sergey Yurkevich"
+    ],
+    "locator": "Section Three, Remarks and discussion, printed page seven, equation eight.",
+    "path": "README.md",
+    "prior_credit": "Jakob Steininger and Sergey Yurkevich propose the three-way equality. They derive the inequality bounding the tetrahedron’s Nieuwland number above by the cuboctahedron’s using the difference body of the tetrahedron.",
+    "revision": "39bdb49b7a8bafd004da181708a078edf4220c6a",
+    "sha256": "c67f6febe5602c1bc80462502ac5cb6f483e0ee20ce62daaa9c77c63091aadd1"
+  },
+  "source_digest": "c67f6febe5602c1bc80462502ac5cb6f483e0ee20ce62daaa9c77c63091aadd1",
+  "sources": {
+    "README.md": {
+      "sha256": "c67f6febe5602c1bc80462502ac5cb6f483e0ee20ce62daaa9c77c63091aadd1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let tetrahedron : Set (Fin 3 → ℝ) :=\n    {x | (∀ i : Fin 3, |x i| = (1 : ℝ) / 2) ∧ 0 < x 0 * x 1 * x 2}\n  let cuboctahedronCoordinates : Fin 3 → ℝ := ![0, 1, 1]\n  let truncatedOctahedronCoordinates : Fin 3 → ℝ := ![0, 1, 2]\n  let signedPermutations (coordinates : Fin 3 → ℝ) : Set (Fin 3 → ℝ) :=\n    {x | ∃ permutation : Equiv.Perm (Fin 3), ∀ i, |x i| = coordinates (permutation i)}\n  let shadow (vertices : Set (Fin 3 → ℝ)) (M : Matrix (Fin 2) (Fin 3) ℝ) :\n      Set (EuclideanSpace ℝ (Fin 2)) :=\n    convexHull ℝ ((fun v : Fin 3 → ℝ => WithLp.toLp 2 (Matrix.mulVec M v)) '' vertices)\n  let nieuwlandNumber (vertices : Set (Fin 3 → ℝ)) : ℝ :=\n    sSup {μ : ℝ | 0 < μ ∧\n      ∃ innerProjection outerProjection : Matrix (Fin 2) (Fin 3) ℝ,\n      ∃ translation : EuclideanSpace ℝ (Fin 2),\n        innerProjection * innerProjection.transpose = 1 ∧\n        outerProjection * outerProjection.transpose = 1 ∧\n        ∀ x ∈ shadow vertices innerProjection,\n          μ • x + translation ∈ interior (shadow vertices outerProjection)}\n  let tetrahedronNumber := nieuwlandNumber tetrahedron\n  let cuboctahedronNumber := nieuwlandNumber (signedPermutations cuboctahedronCoordinates)\n  let truncatedOctahedronNumber :=\n    nieuwlandNumber (signedPermutations truncatedOctahedronCoordinates)\n  tetrahedronNumber = cuboctahedronNumber ∧ cuboctahedronNumber = truncatedOctahedronNumber\n",
+    "state": "preparing",
+    "target_digest": "aad38687be3eb9878eaaa5893339ce36765cfb7b99c2353438ea6c0f331b6013"
+  },
+  "target_id": "proposition"
+}
