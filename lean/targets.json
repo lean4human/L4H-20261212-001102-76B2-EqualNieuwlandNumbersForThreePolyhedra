@@ -24,6 +24,30 @@
           "value": "该猜想比较三种顶点构型不同的凸多面体，问一个正交投影能严格置于另一个投影内部时所允许的缩放比例上确界是否相同。"
         }
       },
+      "review": {
+        "boundary_cases": "Open interior excludes contact at a feasible scale. A supremum may exist without a feasible maximum. The translation witnesses give the freedom needed for the tetrahedral case.",
+        "correspondence": {
+          "conclusion": "The tetrahedral and cuboctahedral Nieuwland numbers are equal, and the cuboctahedral and truncated octahedral Nieuwland numbers are equal.",
+          "correspondence": "Linearity commutes with scaling and convex hull. Orthonormal rows represent planar projections in Euclidean coordinates. Universal point membership expresses strict containment of the scaled and translated shadow.",
+          "definitions": "The solids are represented by normalized vertex sets. A shadow is the projected convex hull. The Nieuwland number is the supremum of positive scales allowing strict shadow containment up to translation.",
+          "hypotheses": "For each scale the inner and outer real matrices each have two orthonormal rows. The translation is common to all inner-shadow points, and both shadows come from the same solid.",
+          "reviewer": "site-review-rb-erk00nvO1cVoHtACiJVN_wcfPYAU-t5_sopEX_gU",
+          "scope": "The complete independent conjecture in equation eight is represented with the two adjacent equalities in conjunction.",
+          "source_statement": "Steininger and Yurkevich state the three-way Nieuwland-number equality in Section Three, page seven, equation eight, of The Nieuwland number of the Octahedron, arXiv version one."
+        },
+        "dependencies": "The formulation uses Mathlib convex hulls, Euclidean coordinates, matrices and the real supremum. The geometric identification uses the paper’s definitions on pages one and two and the names in equation eight.",
+        "domains": "The solids have real three-dimensional coordinates. Shadows lie in the real two-dimensional Euclidean plane, and admissible scales are positive reals.",
+        "evidence": {
+          "audit_sha256": "3e5b5c7ea4f54f84f8610fdf7698c0dc9652c7958554490f32f4ff5c3f0032fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9806398fc15d961ca5dbccf8bd8fc54abf8468c6cc361bd76d4718059b51a112"
+        },
+        "nonvacuity": "Each convex solid contains a ball of positive radius and fits inside a finite-radius ball. Contracting a shadow toward an interior point provides positive feasible scales, and projected diameters bound all scales above.",
+        "preparer": "site-publication-39bdb49b7a8bafd004da181708a078edf4220c6a",
+        "reviewer": "site-review-rb-erk00nvO1cVoHtACiJVN_wcfPYAU-t5_sopEX_gU",
+        "source_sha256": "c67f6febe5602c1bc80462502ac5cb6f483e0ee20ce62daaa9c77c63091aadd1",
+        "target_digest": "aad38687be3eb9878eaaa5893339ce36765cfb7b99c2353438ea6c0f331b6013"
+      },
       "source": {
         "authors": [
           "Jakob Steininger",
@@ -35,7 +59,7 @@
         "revision": "39bdb49b7a8bafd004da181708a078edf4220c6a",
         "sha256": "c67f6febe5602c1bc80462502ac5cb6f483e0ee20ce62daaa9c77c63091aadd1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aad38687be3eb9878eaaa5893339ce36765cfb7b99c2353438ea6c0f331b6013"
     }
   }
