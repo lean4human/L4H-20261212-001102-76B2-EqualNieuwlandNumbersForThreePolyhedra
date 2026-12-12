@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001102-76B2-EqualNieuwlandNumbersForThreePolyhedra",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T$, $C$ and $O_{\\mathrm{tr}}$ be a regular tetrahedron, a cuboctahedron and a truncated octahedron with regular faces. Steininger and Yurkevich conjecture that their Nieuwland numbers coincide.\n$$\n\\nu(T)=\\nu(C)=\\nu(O_{\\mathrm{tr}}).\n$$",
+          "title": "Equal Nieuwland numbers for the regular tetrahedron, cuboctahedron and truncated octahedron",
+          "value": "The conjecture asks whether three convex polyhedra with different vertex configurations admit the same supremal scale for one orthogonal shadow to fit strictly inside another."
+        },
+        "zh": {
+          "statement": "设 $T$、$C$ 和 $O_{\\mathrm{tr}}$ 分别为正四面体、截半立方体和各面均为正多边形的截角八面体。Steininger 与 Yurkevich 猜想，这三种多面体的 Nieuwland 数相等。\n$$\n\\nu(T)=\\nu(C)=\\nu(O_{\\mathrm{tr}}).\n$$",
+          "title": "正四面体、截半立方体与截角八面体的 Nieuwland 数相等",
+          "value": "该猜想比较三种顶点构型不同的凸多面体，问一个正交投影能严格置于另一个投影内部时所允许的缩放比例上确界是否相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jakob Steininger",
+          "Sergey Yurkevich"
+        ],
+        "locator": "Section Three, Remarks and discussion, printed page seven, equation eight.",
+        "path": "README.md",
+        "prior_credit": "Jakob Steininger and Sergey Yurkevich propose the three-way equality. They derive the inequality bounding the tetrahedron’s Nieuwland number above by the cuboctahedron’s using the difference body of the tetrahedron.",
+        "revision": "39bdb49b7a8bafd004da181708a078edf4220c6a",
+        "sha256": "c67f6febe5602c1bc80462502ac5cb6f483e0ee20ce62daaa9c77c63091aadd1"
+      },
+      "state": "preparing",
+      "target_digest": "aad38687be3eb9878eaaa5893339ce36765cfb7b99c2353438ea6c0f331b6013"
+    }
+  }
 }
