@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each coordinate is nonzero, and parity admits the all-positive choice and the three choices with two negative signs.",
+      "clause": "regular-tetrahedron",
+      "conclusion": "The convex hull of this vertex set represents the tetrahedral solid in the first equality.",
+      "definitions": "Each absolute value is one half, so a positive product is equivalent to an even number of negative signs.",
+      "dependencies": "Positive scaling preserves the Nieuwland number by scaling the translation witness along with the two shadows.",
+      "hypotheses": "The four chosen vertices realize a regular tetrahedron because each pair differs in two coordinates and all six edges have equal length.",
+      "nonvacuity": "The four vertices are affinely independent and generate a solid with a nonempty interior.",
+      "quantifiers": "Membership fixes the absolute value of each real coordinate and requires the product of the three coordinates to be positive.",
+      "scope_and_credit": "Steininger and Yurkevich name the tetrahedron in equation eight. These normalized coordinates represent that solid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Signs of a zero coordinate and permutations of equal coordinates can duplicate a vector. Sets count each vector once.",
+      "clause": "signed-permutation-vertices",
+      "conclusion": "These hulls supply the middle and last values in the paper’s equality chain, respectively.",
+      "definitions": "The first seed gives the twelve cuboctahedral vertices. The second gives the twenty-four vertices of the truncated octahedron.",
+      "dependencies": "Taking convex hulls and using positive scale invariance makes the fixed normalized representatives sufficient.",
+      "hypotheses": "The first hull has regular triangular and square faces. The second hull has regular square and hexagonal faces.",
+      "nonvacuity": "Both sets have central symmetry and span all three axes, so each hull is full-dimensional.",
+      "quantifiers": "For a vertex there exists a permutation of the three positions. The three absolute-value equalities use that permutation, and every nonzero coordinate can take either sign.",
+      "scope_and_credit": "The two solids come from equation eight. The first also realizes the authors’ difference body of the tetrahedron at the stated normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices can coincide or become nonextreme in projection. The convex hull still gives the whole shadow.",
+      "clause": "planar-shadow",
+      "conclusion": "Projection is linear and commutes with convex hull, so the resulting polygon is the shadow of the entire solid.",
+      "definitions": "Matrix multiplication maps real triplets into the Euclidean plane. The convex hull of the image is the filled planar shadow.",
+      "dependencies": "The definition uses the Mathlib Euclidean plane, the matrix action on coordinates and the real convex hull.",
+      "hypotheses": "Each matrix times its transpose is the two-dimensional identity, so its rows form an orthonormal frame of a projection plane.",
+      "nonvacuity": "Projection onto the first two coordinates satisfies the matrix equation, and every projection maps a ball inside the solid onto a disk.",
+      "quantifiers": "The image set includes the matrix image of every vertex. Each of the two later matrix witnesses must satisfy the orthonormal-row equation.",
+      "scope_and_credit": "The first page defines the projected convex hull, and the second gives the row-orthonormal matrix representation before Lemma Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Boundary contact is excluded for a feasible scale. The supremum need not be attained. Translation remains essential to the scope of the tetrahedral case.",
+      "clause": "admissible-scales",
+      "conclusion": "The supremum of these real scales is the Nieuwland number. Linearity equates scaling the body before projection with scaling the resulting inner shadow.",
+      "definitions": "The inner shadow is multiplied by the scale and then translated. The destination is the open interior of the outer convex shadow.",
+      "dependencies": "This uses the real supremum, scalar multiplication and Euclidean interior, with the definition on page one and the matrix representation on page two.",
+      "hypotheses": "Both real two-by-three matrices have orthonormal rows. Each pair of shadows comes from the same fixed body for that evaluation.",
+      "nonvacuity": "Contract a shadow toward an interior point at a scale between zero and one. A positive inscribed radius and a finite enclosing radius give a uniform upper bound by comparing projected diameters.",
+      "quantifiers": "For each positive scale there exist inner and outer projection matrices and one common planar translation. The containment condition applies to every point of the inner shadow.",
+      "scope_and_credit": "The source is Steininger and Yurkevich’s definition. The discussion on page seven specifically retains translations for the tetrahedron.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exact equality of the supremal values is required even if an extremal scale only arises as a limit of feasible scales.",
+      "clause": "equation-eight",
+      "conclusion": "The two adjacent equalities jointly require all three numbers to agree. Transitivity gives the equality of the first and last values.",
+      "definitions": "Each of the three values applies the same Nieuwland-number definition to the corresponding vertex model.",
+      "dependencies": "The conclusion uses the preceding definition of the shadow and admissibility for each vertex set.",
+      "hypotheses": "The explicit full-dimensional solids realize the three shapes named in the paper.",
+      "nonvacuity": "All three feasible-scale sets are nonempty and bounded above, so the proposition compares three finite real suprema.",
+      "quantifiers": "This is a closed proposition on three fixed solids. The three evaluations choose their witnesses and take their suprema independently.",
+      "scope_and_credit": "Steininger and Yurkevich explicitly propose the complete chain on page seven. Their difference-body observation gives one direction of comparison for the first pair.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9806398fc15d961ca5dbccf8bd8fc54abf8468c6cc361bd76d4718059b51a112",
+  "repository": "lean4human/L4H-20261212-001102-76B2-EqualNieuwlandNumbersForThreePolyhedra",
+  "reviewer_operation": "site-review-rb-erk00nvO1cVoHtACiJVN_wcfPYAU-t5_sopEX_gU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation eight on page seven gives the full three-solid equality. The definition on page one and the matrix description on page two determine the quantifiers for each number. The normalized vertex models, separate inner and outer projection witnesses, positive scale, common translation, open-interior containment and real supremum are all accounted for. The adjacent equalities give every equality in the chain. The following paragraph reports work on a proof in progress.",
+  "source_digest": "c67f6febe5602c1bc80462502ac5cb6f483e0ee20ce62daaa9c77c63091aadd1",
+  "target_id": "proposition"
+}
